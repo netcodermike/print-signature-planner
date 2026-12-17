@@ -18,12 +18,12 @@ function analyze({pages, pagesPerSignature}) {
       back:[page(first + 2 * sheet + 1),page(last - 2 * sheet - 1)],
     })))
   }
-  return {signatures:layout.length,blankPages,layout}
+  return {sheetsRequired: (pages + blankPages) / 4, signatures:layout.length,blankPages,layout}
 }
 
 try {
   if (process.argv.length !== 3) throw new Error('Usage: node app.mjs input.json')
-  console.log(JSON.stringify(analyze(JSON.parse(readFileSync(process.argv[2], 'utf8')))))
+  console.log(JSON.stringify(analyze(JSON.parse(readFileSync(process.argv[2], 'utf8').replace(/^\uFEFF/, '')))))
 } catch (error) {
   console.error(error.message)
   process.exitCode = 2
